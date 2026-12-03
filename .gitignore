@@ -1,0 +1,34 @@
+# Local configuration and runtime data
+.env
+.env.*
+!.env.example
+.venv/
+.data/
+.local-repos/
+
+# Generated build and test files
+.pytest_cache/
+__pycache__/
+*.py[cod]
+node_modules/
+.next/
+*.tsbuildinfo
+playwright-report/
+test-results/
+frontend/public/vendor/
+/frontend/next-env.d.ts
+
+# Local agent instructions and working notes
+AGENTS.md
+CLAUDE.md
+/.agents/
+/.claude/
+/.codex/
+/.cursor/
+/.github/copilot-instructions.md
+/PROGRESS.md
+
+# Recording work files and previous exports
+/artifacts/
+/demo-video/*
+!/demo-video/project-demo.mp4
