@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: modernize-ai-showcase
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health

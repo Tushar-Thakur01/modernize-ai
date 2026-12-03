@@ -10,6 +10,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager, contextmanager
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Literal
 from uuid import uuid4
 
@@ -25,6 +26,7 @@ from .workspace import DATA, DEMOS, SECRET, WorkspaceError, files, git, ingest, 
 executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix="modernize")
 mutation = threading.RLock()
 projects_dir = DATA / "projects"
+SHOWCASE = os.getenv("MODERNIZE_SHOWCASE") == "1"
 
 
 def now():
@@ -121,7 +123,10 @@ def recover_jobs():
 
 @asynccontextmanager
 async def lifespan(_app):
-    recover_jobs()
+    if SHOWCASE:
+        seed_showcase()
+    else:
+        recover_jobs()
     yield
 
 
@@ -138,6 +143,9 @@ async def local_only(request, call_next):
         allowed.add(extra)
     if host not in {"127.0.0.1", "localhost", "testserver"} or (origin and origin not in allowed):
         return JSONResponse({"detail": "Use the application from its local browser address."}, status_code=403)
+    if SHOWCASE and request.method not in {"GET", "HEAD"}:
+        return JSONResponse({"detail": "The public showcase is read-only."}, status_code=405,
+                            headers={"Allow": "GET, HEAD"})
     if request.method in {"POST", "DELETE", "PUT", "PATCH"} and request.headers.get("sec-fetch-site") == "cross-site":
         return JSONResponse({"detail": "Cross-site requests are disabled."}, status_code=403)
     result = await call_next(request)
@@ -174,6 +182,11 @@ def health():
 
 @app.get("/api/settings")
 def settings():
+    if SHOWCASE:
+        offline = {"available": False, "model": "", "installed": [], "detail": "Recorded showcase"}
+        return {"showcase": True, "ai": {"provider": "unknown", **offline}, "ollama": offline,
+                "docker": False, "local_imports": False, "execution_image": "node:22-bookworm-slim",
+                "project_limit": 4000, "correction_limit": 2}
     ai = agent.provider_status()
     ollama = ai if ai["provider"] == "ollama" else agent.ollama_status()
     return {"ai": ai, "ollama": {key: value for key, value in ollama.items() if key != "provider"},
@@ -207,6 +220,31 @@ def import_project(request: ImportRequest):
         if directory.is_dir() and directory.resolve().parent == projects_dir:
             remove_snapshot(directory, projects_dir)
         raise
+
+
+def seed_showcase():
+    if rows("project"):
+        raise RuntimeError("The showcase requires a fresh application data directory.")
+    snapshot = json.loads(Path(__file__).with_name("commerce-showcase.json").read_text(encoding="utf-8"))
+    project = import_project(ImportRequest(kind="demo", source="legacy-commerce"))
+    project = get("project", project["id"])
+    root = path_for(project)
+    recorded = snapshot["change"]
+    patch = agent.Patch(explanation=snapshot["explanation"], edits=[
+        agent.Edit(path=recorded["path"], content=recorded["modified"]),
+    ])
+    changes = agent.validate_patch(root, patch, [recorded["path"]])
+    if len(changes) != 1 or changes[0]["original"] != recorded["original"]:
+        raise RuntimeError("The recorded patch no longer matches the bundled Commerce source.")
+    report = snapshot["report"]
+    plan = {key: snapshot[key] for key in ("created", "engine", "explanation", "plan", "finding")}
+    plan.update(id=uuid4().hex, project_id=project["id"], status="verified", base=project["base"],
+                commit=agent.commit_patch(root, changes, project["base"]), changes=changes,
+                report=report, previous_plan=None)
+    project.update(active_plan=plan["id"], analysis=with_inventory(analyze(root), report["after"]),
+                   inventory=report["after"])
+    job = {**job_record(project["id"], "apply", plan["id"]), "state": "complete", "events": snapshot["events"]}
+    put_many(("project", project), ("plan", plan), ("job", job))
 
 
 @app.get("/api/projects/{project_id}")

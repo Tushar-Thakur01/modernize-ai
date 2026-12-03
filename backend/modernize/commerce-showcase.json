@@ -1,0 +1,765 @@
+{
+  "created": "2026-12-03T00:11:04.924010+00:00",
+  "engine": "gemini",
+  "explanation": "Replaced the deprecated 'new Buffer()' constructor with 'Buffer.from()' in src/utils/reference.js to adhere to modern Node.js best practices and improve security, while maintaining identical runtime behavior.",
+  "plan": {
+    "problem": "The use of the deprecated 'new Buffer()' constructor in 'src/utils/reference.js' poses a security and stability risk as per Node.js documentation.",
+    "solution": "Replace the deprecated 'new Buffer('ORD:')' constructor call with the modern 'Buffer.from('ORD:')' equivalent.",
+    "affected_files": [
+      "src/utils/reference.js"
+    ],
+    "risk": "low",
+    "reasoning": "The 'Buffer.from()' method is the recommended modern API for creating buffers from string content, providing the same behavior as the deprecated constructor while being safer and more readable.",
+    "benefits": [
+      "Eliminates usage of deprecated API",
+      "Improves code security and maintainability",
+      "Preserves exact runtime behavior for existing string-to-buffer conversion"
+    ],
+    "verification": "Run the existing test suite using 'node --test' to ensure that 'test/orders.test.js' continues to pass without regressions in encoding logic."
+  },
+  "finding": {
+    "id": "89d2a31bd6ee60d7",
+    "path": "src/utils/reference.js",
+    "line": 3,
+    "end_line": 3,
+    "rule": "legacy-buffer",
+    "severity": "high",
+    "title": "Deprecated Buffer constructor",
+    "evidence": "A direct Buffer constructor invocation was detected.",
+    "recommendation": "Use Buffer.from for data or Buffer.alloc for a zeroed allocation.",
+    "method": "Tree-sitter JavaScript",
+    "origin": "deterministic"
+  },
+  "report": {
+    "status": "verified",
+    "regressions": [],
+    "pre_existing": [],
+    "still_failing": [],
+    "missing_checks": [],
+    "new_vulnerabilities": [],
+    "before": {
+      "checks": [
+        {
+          "phase": "audit",
+          "state": "passed",
+          "exit_code": 1,
+          "seconds": 25.55,
+          "log": ""
+        },
+        {
+          "phase": "outdated",
+          "state": "passed",
+          "exit_code": 1,
+          "seconds": 3.9,
+          "log": ""
+        },
+        {
+          "phase": "install",
+          "state": "passed",
+          "exit_code": 0,
+          "seconds": 6.06,
+          "log": ""
+        },
+        {
+          "phase": "test",
+          "state": "passed",
+          "exit_code": 0,
+          "seconds": 6.53,
+          "log": ""
+        }
+      ],
+      "audit": {
+        "info": 0,
+        "low": 3,
+        "moderate": 1,
+        "high": 3,
+        "critical": 0,
+        "total": 7
+      },
+      "outdated": {
+        "express": {
+          "wanted": "4.18.2",
+          "latest": "5.3.0",
+          "current": "4.18.2"
+        }
+      },
+      "tests": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "coverage": null,
+      "reason": null,
+      "advisories": {
+        "body-parser": "high",
+        "cookie": "low",
+        "express": "high",
+        "path-to-regexp": "high",
+        "qs": "moderate",
+        "send": "low",
+        "serve-static": "low"
+      }
+    },
+    "after": {
+      "checks": [
+        {
+          "phase": "audit",
+          "state": "passed",
+          "exit_code": 1,
+          "seconds": 4.9,
+          "log": ""
+        },
+        {
+          "phase": "outdated",
+          "state": "passed",
+          "exit_code": 1,
+          "seconds": 3.57,
+          "log": ""
+        },
+        {
+          "phase": "install",
+          "state": "passed",
+          "exit_code": 0,
+          "seconds": 7.4,
+          "log": ""
+        },
+        {
+          "phase": "test",
+          "state": "passed",
+          "exit_code": 0,
+          "seconds": 4.94,
+          "log": ""
+        }
+      ],
+      "audit": {
+        "info": 0,
+        "low": 3,
+        "moderate": 1,
+        "high": 3,
+        "critical": 0,
+        "total": 7
+      },
+      "outdated": {
+        "express": {
+          "wanted": "4.18.2",
+          "latest": "5.3.0",
+          "current": "4.18.2"
+        }
+      },
+      "tests": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "coverage": null,
+      "reason": null,
+      "advisories": {
+        "body-parser": "high",
+        "cookie": "low",
+        "express": "high",
+        "path-to-regexp": "high",
+        "qs": "moderate",
+        "send": "low",
+        "serve-static": "low"
+      }
+    },
+    "attempts": [
+      {
+        "number": 1,
+        "status": "verified",
+        "checks": [
+          {
+            "phase": "audit",
+            "state": "passed",
+            "exit_code": 1,
+            "seconds": 4.9,
+            "log": ""
+          },
+          {
+            "phase": "outdated",
+            "state": "passed",
+            "exit_code": 1,
+            "seconds": 3.57,
+            "log": ""
+          },
+          {
+            "phase": "install",
+            "state": "passed",
+            "exit_code": 0,
+            "seconds": 7.4,
+            "log": ""
+          },
+          {
+            "phase": "test",
+            "state": "passed",
+            "exit_code": 0,
+            "seconds": 4.94,
+            "log": ""
+          }
+        ]
+      }
+    ],
+    "duration": 71.14,
+    "analyzed_files": 12,
+    "modified_files": [
+      "src/utils/reference.js"
+    ],
+    "before_findings": [
+      {
+        "id": "7077b40144659eee",
+        "path": "src/services/orders.js",
+        "line": 6,
+        "end_line": 6,
+        "rule": "legacy-var",
+        "severity": "low",
+        "title": "Function-scoped var declaration",
+        "evidence": "Tree-sitter found a var declaration.",
+        "recommendation": "Review scope and reassignment before converting to const or let.",
+        "method": "Tree-sitter JavaScript",
+        "origin": "deterministic"
+      },
+      {
+        "id": "89d2a31bd6ee60d7",
+        "path": "src/utils/reference.js",
+        "line": 3,
+        "end_line": 3,
+        "rule": "legacy-buffer",
+        "severity": "high",
+        "title": "Deprecated Buffer constructor",
+        "evidence": "A direct Buffer constructor invocation was detected.",
+        "recommendation": "Use Buffer.from for data or Buffer.alloc for a zeroed allocation.",
+        "method": "Tree-sitter JavaScript",
+        "origin": "deterministic"
+      },
+      {
+        "id": "f67d543e0a99868b",
+        "path": "src/utils/pricing.js",
+        "line": 1,
+        "end_line": 1,
+        "rule": "cycle",
+        "severity": "medium",
+        "title": "Circular dependency",
+        "evidence": "Strongly connected component contains 2 file(s).",
+        "recommendation": "Break the cycle by extracting a shared dependency.",
+        "method": "NetworkX",
+        "origin": "deterministic"
+      },
+      {
+        "id": "f4f1ae4b81eceb7f",
+        "path": "src/utils/region.js",
+        "line": 1,
+        "end_line": 1,
+        "rule": "cycle",
+        "severity": "medium",
+        "title": "Circular dependency",
+        "evidence": "Strongly connected component contains 2 file(s).",
+        "recommendation": "Break the cycle by extracting a shared dependency.",
+        "method": "NetworkX",
+        "origin": "deterministic"
+      },
+      {
+        "id": "b2534b52ded1218d",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "high",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported body-parser (high).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "6193e66d17595078",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "low",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported cookie (low).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "ca96d69e17e952f2",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "high",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported express (high).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "36e503c0e0fec3da",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "high",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported path-to-regexp (high).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "1ee3361bdde43630",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "medium",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported qs (moderate).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "e48f6d1cddff588f",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "low",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported send (low).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "568afe59a6f29b4d",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "low",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported serve-static (low).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "3a7e988983a15ea8",
+        "path": "package.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-outdated",
+        "severity": "low",
+        "title": "Outdated npm dependency",
+        "evidence": "express: installed 4.18.2; latest 5.3.0.",
+        "recommendation": "Review release notes and upgrade within a compatible range.",
+        "method": "npm outdated",
+        "origin": "deterministic"
+      }
+    ],
+    "after_findings": [
+      {
+        "id": "7077b40144659eee",
+        "path": "src/services/orders.js",
+        "line": 6,
+        "end_line": 6,
+        "rule": "legacy-var",
+        "severity": "low",
+        "title": "Function-scoped var declaration",
+        "evidence": "Tree-sitter found a var declaration.",
+        "recommendation": "Review scope and reassignment before converting to const or let.",
+        "method": "Tree-sitter JavaScript",
+        "origin": "deterministic"
+      },
+      {
+        "id": "f67d543e0a99868b",
+        "path": "src/utils/pricing.js",
+        "line": 1,
+        "end_line": 1,
+        "rule": "cycle",
+        "severity": "medium",
+        "title": "Circular dependency",
+        "evidence": "Strongly connected component contains 2 file(s).",
+        "recommendation": "Break the cycle by extracting a shared dependency.",
+        "method": "NetworkX",
+        "origin": "deterministic"
+      },
+      {
+        "id": "f4f1ae4b81eceb7f",
+        "path": "src/utils/region.js",
+        "line": 1,
+        "end_line": 1,
+        "rule": "cycle",
+        "severity": "medium",
+        "title": "Circular dependency",
+        "evidence": "Strongly connected component contains 2 file(s).",
+        "recommendation": "Break the cycle by extracting a shared dependency.",
+        "method": "NetworkX",
+        "origin": "deterministic"
+      },
+      {
+        "id": "b2534b52ded1218d",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "high",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported body-parser (high).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "6193e66d17595078",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "low",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported cookie (low).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "ca96d69e17e952f2",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "high",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported express (high).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "36e503c0e0fec3da",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "high",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported path-to-regexp (high).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "1ee3361bdde43630",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "medium",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported qs (moderate).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "e48f6d1cddff588f",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "low",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported send (low).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "568afe59a6f29b4d",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "low",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported serve-static (low).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "3a7e988983a15ea8",
+        "path": "package.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-outdated",
+        "severity": "low",
+        "title": "Outdated npm dependency",
+        "evidence": "express: installed 4.18.2; latest 5.3.0.",
+        "recommendation": "Review release notes and upgrade within a compatible range.",
+        "method": "npm outdated",
+        "origin": "deterministic"
+      }
+    ],
+    "resolved": [
+      {
+        "id": "89d2a31bd6ee60d7",
+        "path": "src/utils/reference.js",
+        "line": 3,
+        "end_line": 3,
+        "rule": "legacy-buffer",
+        "severity": "high",
+        "title": "Deprecated Buffer constructor",
+        "evidence": "A direct Buffer constructor invocation was detected.",
+        "recommendation": "Use Buffer.from for data or Buffer.alloc for a zeroed allocation.",
+        "method": "Tree-sitter JavaScript",
+        "origin": "deterministic"
+      }
+    ],
+    "remaining": [
+      {
+        "id": "7077b40144659eee",
+        "path": "src/services/orders.js",
+        "line": 6,
+        "end_line": 6,
+        "rule": "legacy-var",
+        "severity": "low",
+        "title": "Function-scoped var declaration",
+        "evidence": "Tree-sitter found a var declaration.",
+        "recommendation": "Review scope and reassignment before converting to const or let.",
+        "method": "Tree-sitter JavaScript",
+        "origin": "deterministic"
+      },
+      {
+        "id": "f67d543e0a99868b",
+        "path": "src/utils/pricing.js",
+        "line": 1,
+        "end_line": 1,
+        "rule": "cycle",
+        "severity": "medium",
+        "title": "Circular dependency",
+        "evidence": "Strongly connected component contains 2 file(s).",
+        "recommendation": "Break the cycle by extracting a shared dependency.",
+        "method": "NetworkX",
+        "origin": "deterministic"
+      },
+      {
+        "id": "f4f1ae4b81eceb7f",
+        "path": "src/utils/region.js",
+        "line": 1,
+        "end_line": 1,
+        "rule": "cycle",
+        "severity": "medium",
+        "title": "Circular dependency",
+        "evidence": "Strongly connected component contains 2 file(s).",
+        "recommendation": "Break the cycle by extracting a shared dependency.",
+        "method": "NetworkX",
+        "origin": "deterministic"
+      },
+      {
+        "id": "b2534b52ded1218d",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "high",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported body-parser (high).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "6193e66d17595078",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "low",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported cookie (low).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "ca96d69e17e952f2",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "high",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported express (high).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "36e503c0e0fec3da",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "high",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported path-to-regexp (high).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "1ee3361bdde43630",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "medium",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported qs (moderate).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "e48f6d1cddff588f",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "low",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported send (low).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "568afe59a6f29b4d",
+        "path": "package-lock.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-advisory",
+        "severity": "low",
+        "title": "Vulnerable npm dependency",
+        "evidence": "npm audit reported serve-static (low).",
+        "recommendation": "Review the advisory and choose a compatible patched version.",
+        "method": "npm audit",
+        "origin": "deterministic"
+      },
+      {
+        "id": "3a7e988983a15ea8",
+        "path": "package.json",
+        "line": 1,
+        "end_line": 1,
+        "rule": "npm-outdated",
+        "severity": "low",
+        "title": "Outdated npm dependency",
+        "evidence": "express: installed 4.18.2; latest 5.3.0.",
+        "recommendation": "Review release notes and upgrade within a compatible range.",
+        "method": "npm outdated",
+        "origin": "deterministic"
+      }
+    ],
+    "limitations": [
+      "Static edges cover literal relative imports, re-exports and require calls. Aliases, computed paths and runtime resolution can be missing.",
+      "Findings are rule matches and may require review. Secret detection is heuristic and matching values are suppressed.",
+      "Source analysis covers eligible JavaScript files in the import snapshot. Generated files, binary files and files over 256 KB are excluded."
+    ]
+  },
+  "change": {
+    "path": "src/utils/reference.js",
+    "original": "function encodeReference(sku) {\n  if (typeof sku !== 'string') throw new TypeError('SKU must be a string');\n  const prefix = new Buffer('ORD:');\n  return Buffer.concat([prefix, Buffer.from(sku)]).toString('base64');\n}\nmodule.exports = { encodeReference };\n",
+    "modified": "function encodeReference(sku) {\n  if (typeof sku !== 'string') throw new TypeError('SKU must be a string');\n  const prefix = Buffer.from('ORD:');\n  return Buffer.concat([prefix, Buffer.from(sku)]).toString('base64');\n}\nmodule.exports = { encodeReference };\n"
+  },
+  "events": [
+    {
+      "time": "2026-12-03T00:11:23.171861+00:00",
+      "message": "Establishing the baseline"
+    },
+    {
+      "time": "2026-12-03T00:11:24.296553+00:00",
+      "message": "Running audit"
+    },
+    {
+      "time": "2026-12-03T00:11:49.876196+00:00",
+      "message": "audit failed"
+    },
+    {
+      "time": "2026-12-03T00:11:50.047542+00:00",
+      "message": "Running outdated"
+    },
+    {
+      "time": "2026-12-03T00:11:53.829960+00:00",
+      "message": "outdated failed"
+    },
+    {
+      "time": "2026-12-03T00:11:54.015063+00:00",
+      "message": "Running install"
+    },
+    {
+      "time": "2026-12-03T00:11:59.777602+00:00",
+      "message": "install passed"
+    },
+    {
+      "time": "2026-12-03T00:12:00.253110+00:00",
+      "message": "Running test"
+    },
+    {
+      "time": "2026-12-03T00:12:06.707811+00:00",
+      "message": "test passed"
+    },
+    {
+      "time": "2026-12-03T00:12:07.473115+00:00",
+      "message": "Applying approved change, attempt 1"
+    },
+    {
+      "time": "2026-12-03T00:12:09.231773+00:00",
+      "message": "Analyzing and checking the modified snapshot"
+    },
+    {
+      "time": "2026-12-03T00:12:12.379674+00:00",
+      "message": "Running audit"
+    },
+    {
+      "time": "2026-12-03T00:12:17.315185+00:00",
+      "message": "audit failed"
+    },
+    {
+      "time": "2026-12-03T00:12:17.437841+00:00",
+      "message": "Running outdated"
+    },
+    {
+      "time": "2026-12-03T00:12:20.956851+00:00",
+      "message": "outdated failed"
+    },
+    {
+      "time": "2026-12-03T00:12:21.087776+00:00",
+      "message": "Running install"
+    },
+    {
+      "time": "2026-12-03T00:12:28.463566+00:00",
+      "message": "install passed"
+    },
+    {
+      "time": "2026-12-03T00:12:28.688479+00:00",
+      "message": "Running test"
+    },
+    {
+      "time": "2026-12-03T00:12:33.589525+00:00",
+      "message": "test passed"
+    },
+    {
+      "time": "2026-12-03T00:12:34.373574+00:00",
+      "message": "Verification verified"
+    }
+  ]
+}

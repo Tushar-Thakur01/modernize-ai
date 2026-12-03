@@ -28,6 +28,23 @@ def test_backend_root_guides_browser_to_frontend(client):
     assert response.headers["location"] == "http://127.0.0.1:3000/"
 
 
+def test_public_showcase_seeds_recorded_evidence_and_blocks_writes(client, monkeypatch):
+    monkeypatch.setattr(main, "SHOWCASE", True)
+    main.seed_showcase()
+    assert client.get("/api/settings").json()["showcase"]
+    project, = client.get("/api/projects").json()
+    assert project["source"] == "legacy-commerce"
+    detail = get_detail(client, project)
+    plan, = detail["plans"]
+    assert plan["status"] == "verified"
+    assert detail["job"]["state"] == "complete"
+    assert [plan["report"][phase]["tests"]["passed"] for phase in ("before", "after")] == [4, 4]
+    assert client.get(f"/api/plans/{plan['id']}/export/patch").status_code == 200
+    assert client.post("/api/projects", json={"kind": "demo", "source": "legacy-utilities"}).status_code == 405
+    assert client.post(f"/api/plans/{plan['id']}/apply").status_code == 405
+    assert client.delete(f"/api/projects/{project['id']}").status_code == 405
+
+
 def import_demo(client, slug="legacy-commerce"):
     response = client.post("/api/projects", json={"kind": "demo", "source": slug})
     assert response.status_code == 201, response.text

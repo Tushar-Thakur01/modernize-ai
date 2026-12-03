@@ -138,6 +138,7 @@ export type Detail = Project & {
   inventory: Verification | null;
 };
 export type Settings = {
+  showcase?: boolean;
   ai: {
     provider: "ollama" | "gemini" | "unknown";
     available: boolean;

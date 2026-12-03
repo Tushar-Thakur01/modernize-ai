@@ -286,9 +286,9 @@ export function Overview({
       <section className="panel">
         <div className="section-head">
           <h2>Detected findings</h2>
-          <Button onClick={inventory} disabled={busy || !settings?.docker}>
+          {!settings?.showcase && <Button onClick={inventory} disabled={busy || !settings?.docker}>
             <ShieldCheck size={15} /> Scan dependencies
-          </Button>
+          </Button>}
         </div>
         <FindingList
           findings={[...project.analysis.findings].sort(
@@ -343,7 +343,7 @@ export function PlanView({
   choose: (id: string) => void;
   plans: Plan[];
   busy: boolean;
-  start: () => void;
+  start?: () => void;
   approve: () => void;
   reject: () => void;
   review: () => void;
@@ -353,9 +353,9 @@ export function PlanView({
       <section className="panel">
         <div className="section-head">
           <h2>Plans</h2>
-          <Button onClick={start}>
+          {start && <Button onClick={start}>
             <ClipboardList size={15} /> New plan
-          </Button>
+          </Button>}
         </div>
         <div className="file-list">
           {plans.map((item) => (
@@ -464,7 +464,7 @@ export function ChangesView({
   docker: boolean;
   apply: () => void;
   reject: () => void;
-  rollback: () => void;
+  rollback?: () => void;
 }) {
   const [first, ...rest] = plan?.changes ?? [];
   if (!plan || !first)
@@ -563,7 +563,7 @@ function PatchReview({
   docker: boolean;
   apply: () => void;
   reject: () => void;
-  rollback: () => void;
+  rollback?: () => void;
 }) {
   const [path, setPath] = useState(entries[0].path);
   const [unified, setUnified] = useState(false);
@@ -635,7 +635,7 @@ function PatchReview({
             )}
           </>
         )}
-        {current && (
+        {current && rollback && (
           <Button onClick={rollback} disabled={busy}>
             <RotateCcw size={15} /> Roll back
           </Button>

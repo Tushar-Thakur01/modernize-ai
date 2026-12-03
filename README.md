@@ -81,6 +81,12 @@ export MODERNIZE_MODEL="qwen2.5-coder:3b"
 5. Follow **Execution** for before-and-after checks. Open **Reports** for findings, tests, advisories, available coverage, and evidence exports.
 6. Export a verified Git patch or source archive from **Code changes**. Rollback restores the prior isolated Git commit while retaining the report. The app preserves the original repository and performs no remote pushes.
 
+## Render showcase
+
+The Render deployment starts a read-only Commerce workspace with a recorded Docker verification run, source inspection, patch review, and downloadable evidence. The workspace is rebuilt from the bundled demo at startup. The walkthrough video is available from the showcase header.
+
+In the Render Dashboard, choose **New → Blueprint**, connect this GitHub repository, and select `main`. Render reads `render.yaml` and provisions one free Docker web service. Use the service URL after `/api/health` is ready. [Render Blueprints](https://render.com/docs/infrastructure-as-code)
+
 ## Architecture and checks
 
 The Next.js UI uses Tailwind, React Flow, Dagre, Monaco, and Recharts. FastAPI coordinates Git snapshots, bounded Ollama requests, Docker execution, and SQLite persistence. Tree-sitter and NetworkX back deterministic JavaScript analysis. See [architecture and security](docs/architecture.md) and [API routes](docs/api.md).

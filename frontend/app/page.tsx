@@ -166,7 +166,7 @@ function Inspector({
   chooseFinding: (finding: Finding) => void;
   close: () => void;
   openSource: (path: string, line?: number) => void;
-  plan: () => void;
+  plan?: () => void;
 }) {
   const node = project.analysis.nodes.find((item) => item.id === path);
   const issues = project.analysis.findings.filter((item) => item.path === path);
@@ -325,7 +325,7 @@ function Inspector({
           )}
         </>
       )}
-      <div className="inspector-actions">
+      {plan && <div className="inspector-actions">
         <Button
           primary
           onClick={plan}
@@ -339,7 +339,7 @@ function Inspector({
         >
           <ClipboardList size={15} /> Plan modernization
         </Button>
-      </div>
+      </div>}
     </aside>
   );
 }
@@ -379,6 +379,7 @@ export default function Home() {
   }>({ path: "", content: null });
   const graphSearch = useRef<HTMLDivElement>(null);
   const projectId = project?.id;
+  const showcase = settings?.showcase === true;
   const currentPage = navigation.find((item) => item.id === view)!;
   const plan =
     project?.plans.find((item) => item.id === planId) ??
@@ -414,6 +415,7 @@ export default function Home() {
   }, []);
 
   const initialize = useCallback(async () => {
+    refreshSettings();
     setLoading(true);
     setError("");
     try {
@@ -435,7 +437,6 @@ export default function Home() {
     } finally {
       setLoading(false);
     }
-    refreshSettings();
   }, [fetchProject, refreshSettings]);
 
   useEffect(() => {
@@ -688,9 +689,9 @@ export default function Home() {
             </select>
             <ChevronDown size={14} />
           </div>
-          <Button onClick={openImport}>
+          {!showcase && <Button onClick={openImport}>
             <Plus size={15} /> Import repository
-          </Button>
+          </Button>}
         </div>
         <nav>
           <div className="nav-label">Workspace</div>
@@ -710,16 +711,18 @@ export default function Home() {
             ))}
         </nav>
         <div className="sidebar-end">
-          <button
-            onClick={() => setView("settings")}
-            className={"nav-link " + (view === "settings" ? "active" : "")}
-            aria-current={view === "settings" ? "page" : undefined}
-          >
-            <Settings2 size={17} /> Settings
-          </button>
+          {!showcase && (
+            <button
+              onClick={() => setView("settings")}
+              className={"nav-link " + (view === "settings" ? "active" : "")}
+              aria-current={view === "settings" ? "page" : undefined}
+            >
+              <Settings2 size={17} /> Settings
+            </button>
+          )}
           <div className="runtime">
             <span className="signal" />
-            <span>Local workspace</span>
+            <span>{showcase ? "Public showcase" : "Local workspace"}</span>
             <button
               aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
               title="Toggle theme"
@@ -758,14 +761,16 @@ export default function Home() {
                 {project.branch}
               </span>
             )}
-            <button
-              className="icon-btn mobile-import"
-              aria-label="Import another repository"
-              title="Import repository"
-              onClick={openImport}
-            >
-              <Plus size={18} />
-            </button>
+            {!showcase && (
+              <button
+                className="icon-btn mobile-import"
+                aria-label="Import another repository"
+                title="Import repository"
+                onClick={openImport}
+              >
+                <Plus size={18} />
+              </button>
+            )}
             {view === "architecture" && project && !inspector && (
               <button
                 className="icon-btn"
@@ -775,7 +780,7 @@ export default function Home() {
                 <Box size={18} />
               </button>
             )}
-            {project && view === "overview" && (
+            {!showcase && project && view === "overview" && (
               <button
                 className="icon-btn danger-icon"
                 aria-label="Remove workspace"
@@ -785,14 +790,16 @@ export default function Home() {
                 <Trash2 size={17} />
               </button>
             )}
-            <button
-              className="icon-btn"
-              aria-label="Runtime settings"
-              title="Runtime settings"
-              onClick={() => setView("settings")}
-            >
-              <Activity size={17} />
-            </button>
+            {!showcase && (
+              <button
+                className="icon-btn"
+                aria-label="Runtime settings"
+                title="Runtime settings"
+                onClick={() => setView("settings")}
+              >
+                <Activity size={17} />
+              </button>
+            )}
           </div>
         </header>
         <div className="workspace-body">
@@ -801,7 +808,7 @@ export default function Home() {
               <h1>{currentPage.label}</h1>
               <p>{currentPage.description}</p>
             </div>
-            {project && (view === "architecture" || view === "overview") && (
+            {!showcase && project && (view === "architecture" || view === "overview") && (
               <Button
                 primary
                 onClick={() => newPlan(view === "architecture")}
@@ -811,6 +818,12 @@ export default function Home() {
               </Button>
             )}
           </div>
+          {showcase && (
+            <div className="showcase-notice">
+              <span>Read-only Commerce demo. Verification results are from a recorded Docker run.</span>
+              <a className="btn" href="/showcase.mp4">Watch walkthrough</a>
+            </div>
+          )}
           {error && (
             <div className="error-banner" role="alert">
               <AlertCircle size={17} />
@@ -917,7 +930,7 @@ export default function Home() {
                         chooseFinding={chooseFinding}
                         close={() => setInspector(false)}
                         openSource={openSource}
-                        plan={() => newPlan(true)}
+                        plan={showcase ? undefined : () => newPlan(true)}
                       />
                     )}
                   </div>
@@ -938,7 +951,7 @@ export default function Home() {
                   plan={plan}
                   plans={project.plans}
                   choose={setPlanId}
-                  start={() => newPlan()}
+                  start={showcase ? undefined : () => newPlan()}
                   busy={working || busy}
                   approve={() => changePlan("approve")}
                   reject={() => changePlan("reject")}
@@ -954,7 +967,7 @@ export default function Home() {
                   docker={!!settings?.docker}
                   apply={() => changePlan("apply")}
                   reject={() => changePlan("reject")}
-                  rollback={() => openModal("rollback")}
+                  rollback={showcase ? undefined : () => openModal("rollback")}
                 />
               )}
               {view === "execution" && (
