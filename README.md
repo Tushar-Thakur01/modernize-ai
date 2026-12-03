@@ -2,7 +2,7 @@
 
 A local engineering workspace for understanding JavaScript repositories and evaluating targeted modernization changes. Import a public GitHub repository, a configured local Git workspace, or a bundled demo. Explore the dependency graph and the evidence behind findings, review a proposed patch, then compare baseline and post-change checks in isolated Docker containers.
 
-[Download the 1:45 demo video](demo-video/project-demo.mp4?raw=true) to see a Commerce API import, dependency tracing, a Monaco patch review, and the results of a real verification run.
+[Open the live showcase](https://modernize-ai-showcase.onrender.com) to explore the Commerce dependency graph, source, patch, and recorded verification results. [Download the 1:45 walkthrough](demo-video/project-demo.mp4?raw=true) to watch the full workflow from import through Docker verification.
 
 ## What you can do
 
